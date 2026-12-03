@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../BPHBEnemyDemogorgon/BPHBEnemyDemigorgon.csproj" />
+  <Project Path="../BPHBEnemyDemogorgon/BPHBEnemyDemogorgon.csproj" />
   <Project Path="BPHBEnemyLoader.csproj" />
 </Solution>
