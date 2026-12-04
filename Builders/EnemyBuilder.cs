@@ -8,10 +8,11 @@ namespace BPHBEnemyLoader.Builders
     public class EnemyBuilder
     {
         private const int defaultValue = 99999;
-        public int level = defaultValue;
-        public int health = defaultValue;
-        public EnemyCum cum;
-        public EnemyPrefab prefab;
+        private int level = defaultValue;
+        private int health = defaultValue;
+        private EnemyCum cum;
+        private EnemyPrefab prefab;
+        private EnemyOverworld overworld;
 
 
         public Enemy Create()
@@ -24,8 +25,19 @@ namespace BPHBEnemyLoader.Builders
             {
                 throw new Exception("Prefab is not defined");
             }
-            return new Enemy(level, health, cum, prefab);
+            return new Enemy(level, health, cum, prefab, overworld);
         }
+
+        public EnemyBuilder SetOverworld(EnemyOverworld enemyOverworld)
+        {
+            if(null == enemyOverworld)
+            {
+                throw new Exception("enemyOverworld not found");
+            }
+            this.overworld = enemyOverworld;
+            return this;
+        }
+
         public EnemyBuilder SetLevel(int level)
         {
             if(level < 0)

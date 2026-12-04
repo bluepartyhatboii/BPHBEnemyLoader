@@ -2,6 +2,7 @@
 using BepInEx.Logging;
 using BPHBEnemyLoader.Builders;
 using BPHBEnemyLoader.EnemyData;
+using BPHBEnemyLoader.Utils;
 using HarmonyLib;
 using System.Runtime.InteropServices;
 using UnityEngine;
@@ -21,13 +22,13 @@ namespace BPHBEnemyLoader.Plugin
 
         internal EnemyLoader loader;
 
-        [DllImport("user32.dll")]
-        private static extern short GetAsyncKeyState(int vKey);
+        [DllImport("user32.dll")] 
+        private static extern short GetAsyncKeyState(int vKey); //for debugging, press keys to trigger whatever I want to test
 
 #pragma warning disable IDE0051
         private void Awake()
         {
-            Log = Logger;
+            BPHBLogger.SetLogger(Log);
 
             Log.LogInfo($"{PluginName} initializing...");
 
@@ -48,10 +49,15 @@ namespace BPHBEnemyLoader.Plugin
 
         private void Update()
         {
-            if ((GetAsyncKeyState(0x78) & 1) != 0)
+            if ((GetAsyncKeyState(0x70) & 1) != 0)
             {
-                Log.LogInfo("F9 key pressed!");
-                loader?.SpawnCharacter(Log);
+                Log.LogInfo("F1 key pressed!");
+               // loader?.SpawnCharacter(Log);
+            }
+            if ((GetAsyncKeyState(0x71) & 1) != 0)
+            {
+                Log.LogInfo("F2 key pressed!");
+                //loader?.StartBattleDebug(Log);
             }
         }
 

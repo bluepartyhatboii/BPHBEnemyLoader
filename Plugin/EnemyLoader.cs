@@ -1,4 +1,5 @@
 ﻿using BepInEx.Logging;
+using BPHBEnemyLoader.Battle;
 using BPHBEnemyLoader.EnemyData;
 using System;
 using System.Collections.Generic;
@@ -13,6 +14,8 @@ namespace BPHBEnemyLoader.Plugin
     internal class EnemyLoader
     {
         Enemy enemy;
+        BattleManager battleManager;
+
         public EnemyLoader()
         {
             EnemyLoaderAPI.onLoadEnemy += OnLoadEnemy;
@@ -22,48 +25,14 @@ namespace BPHBEnemyLoader.Plugin
         {
             this.enemy = enemy;
         }
-
-
-        public void SpawnCharacter(ManualLogSource Log)
+        public void StartBattle(ManualLogSource log)
         {
-            //tests
-            PlayerController manager = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
-            UnityEngine.Vector3 pos = new UnityEngine.Vector3(0,0,0);
-            if (manager != null)
-            {
-                Log.LogInfo("manager found");
-                pos = manager.cam.position;
-            }
-            Log.LogInfo("spawning:");
-            Log.LogInfo(enemy.prefab.prefab);
-            Log.LogInfo("at: " + pos);
-            //UnityEngine.Object.Instantiate(enemy.prefab.prefab, pos, UnityEngine.Quaternion.identity);
+            battleManager = new BattleManager(log, enemy);
+        }
 
-            var instance = UnityEngine.Object.Instantiate(
-                enemy.prefab.prefab,
-                pos,
-                UnityEngine.Quaternion.identity
-            );
-
-            var animator = instance.GetComponent<Animator>();
-
-            if (animator != null)
-            {
-                Log.LogInfo("animator");
-                if (animator.runtimeAnimatorController != null)
-                {
-                    Log.LogInfo("animatorruntimecontroller");
-                    foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
-                    {
-                        Log.LogInfo($"Animation: {clip.name}");
-                    }
-                }
-                animator.Play("idle");
-            }
-            else
-            {
-                Log.LogInfo("animator not found");
-            }
+        public void StartBattle(Enemy enemy)
+        {
+            //battleManager = new BattleManager(enemy);
         }
     }
 }

@@ -12,8 +12,8 @@ namespace BPHBEnemyLoader.Builders
 {
     public class EnemyPrefabBuilder
     {
-        string bundlePath;
-        string prefabName;
+        private string bundlePath;
+        private string prefabName;
         public EnemyPrefab Create(ManualLogSource log)
         {
             if(bundlePath == null)
