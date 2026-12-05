@@ -121,7 +121,7 @@ namespace BPHBEnemyLoader.Overworld
             patrol.fieldOfView = 170;
             patrol.detectionRange = 10;
             patrol.closeRange = 5;
-            patrol.player = UnityEngine.Object.FindAnyObjectByType<PlayerController>().transform; //todo validate
+            patrol.player = UnityEngine.Object.FindAnyObjectByType<PlayerController>().transform;
             patrol.attackRange = 3;
             patrol.facePlayerDuration = 1.5f;
             patrol.rotationSpeed = 90;
@@ -137,7 +137,7 @@ namespace BPHBEnemyLoader.Overworld
             patrol.attackLungeDuration = 0.35f;
             patrol.attackLungeStopDistance = 0.6f;
             patrol.animator = animator;
-            //patrol.attackStateName = enemy.overworld.attackAnimName;
+            patrol.attackStateName = enemy.overworld.attackAnimName;
             patrol.postAttackDelay = 0.15f;
             patrol.leapOnPunchEvent = true; //todo
             patrol.punchLeapDistance = 5;
@@ -150,7 +150,7 @@ namespace BPHBEnemyLoader.Overworld
             patrol.isChasing = false;
             patrol.ignorePregnancy = false;
             patrol.LuciPregnant = false;
-            //patrol.footStep = enemy.overworld.footstepSound;
+           // patrol.footStep = enemy.overworld.footstepSound;
            // patrol.punchSound = enemy.overworld.punchSound;
            // patrol.awareSound = enemy.overworld.awareSound;
             patrol.constantIdleSound = null;

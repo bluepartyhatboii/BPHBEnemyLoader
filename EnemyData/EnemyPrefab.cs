@@ -7,7 +7,7 @@ namespace BPHBEnemyLoader.EnemyData
 {
     public class EnemyPrefab
     {
-        public GameObject prefab { get; private set; }
+        public GameObject prefab;
 
         internal EnemyPrefab(GameObject prefab)
         {
