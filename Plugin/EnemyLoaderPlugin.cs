@@ -28,6 +28,7 @@ namespace BPHBEnemyLoader.Plugin
 #pragma warning disable IDE0051
         private void Awake()
         {
+            Log = Logger;
             BPHBLogger.SetLogger(Log);
 
             Log.LogInfo($"{PluginName} initializing...");
@@ -42,6 +43,7 @@ namespace BPHBEnemyLoader.Plugin
             catch (Exception e)
             {
                 Log.LogInfo(e.Message);
+                Log.LogInfo(e.StackTrace);
             }
 
             Log.LogInfo($"{PluginName} initialized!");
@@ -52,7 +54,8 @@ namespace BPHBEnemyLoader.Plugin
             if ((GetAsyncKeyState(0x70) & 1) != 0)
             {
                 Log.LogInfo("F1 key pressed!");
-               // loader?.SpawnCharacter(Log);
+                PlayerController playerController = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
+                Log.LogInfo(playerController.cam.position);
             }
             if ((GetAsyncKeyState(0x71) & 1) != 0)
             {

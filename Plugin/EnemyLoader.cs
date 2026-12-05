@@ -1,6 +1,8 @@
 ﻿using BepInEx.Logging;
 using BPHBEnemyLoader.Battle;
 using BPHBEnemyLoader.EnemyData;
+using BPHBEnemyLoader.Overworld;
+using BPHBEnemyLoader.Utils;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -14,20 +16,25 @@ namespace BPHBEnemyLoader.Plugin
     internal class EnemyLoader
     {
         Enemy enemy;
-        BattleManager battleManager;
+        EnemyOverworldManager overworldManager;
 
         public EnemyLoader()
         {
             EnemyLoaderAPI.onLoadEnemy += OnLoadEnemy;
+            overworldManager = new EnemyOverworldManager();
         }
 
         public void OnLoadEnemy(Enemy enemy)
         {
+            BPHBLogger.Log("Adding enemy: " + enemy);
             this.enemy = enemy;
+            overworldManager.AddEnemy(enemy);
         }
+
+
         public void StartBattle(ManualLogSource log)
         {
-            battleManager = new BattleManager(log, enemy);
+           // battleManager = new BattleManager(log, enemy);
         }
 
         public void StartBattle(Enemy enemy)

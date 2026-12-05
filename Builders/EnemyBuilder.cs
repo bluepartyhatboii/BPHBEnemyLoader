@@ -25,6 +25,10 @@ namespace BPHBEnemyLoader.Builders
             {
                 throw new Exception("Prefab is not defined");
             }
+            if (null == overworld)
+            {
+                throw new Exception("Overworld is not defined");
+            }
             return new Enemy(level, health, cum, prefab, overworld);
         }
 

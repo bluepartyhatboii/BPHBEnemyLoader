@@ -2,6 +2,7 @@
 using BepInEx.Logging;
 using BPHBEnemyLoader.EnemyData;
 using BPHBEnemyLoader.Utils;
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,11 +18,9 @@ namespace BPHBEnemyLoader.Overworld
     internal class EnemyOverworldManager
     {
         List<Enemy> enemies;
-        PlayerController playerController;
         public EnemyOverworldManager()
         {
             enemies = new List<Enemy>();
-            playerController = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -39,7 +38,15 @@ namespace BPHBEnemyLoader.Overworld
                 if (scene.name == enemy.overworld.sceneName)
                 {
                     BPHBLogger.Log("Found scene");
-                    SpawnEnemy(enemy);
+
+                    try
+                    {
+                        SpawnEnemy(enemy);
+                    }catch(Exception e)
+                    {
+                        BPHBLogger.Log(e.Message);
+                        BPHBLogger.Log(e.StackTrace);
+                    }
                 }
             }
         }
@@ -52,17 +59,17 @@ namespace BPHBEnemyLoader.Overworld
             CapsuleCollider col = enemyInstance.AddComponent<CapsuleCollider>();
             InitCollider(col);
 
-            MonsterState state = enemyInstance.AddComponent<MonsterState>();
-            InitMonsterState(enemy, state);
-
             EngageMonsterBattle battle = enemyInstance.AddComponent<EngageMonsterBattle>();
             InitEngageMonsterBattle(enemy, battle);
 
-            PatrolAi patrolAi = enemyInstance.AddComponent<PatrolAi>();
-            InitPatrolAI();
-
             NavMeshAgent agent = enemyInstance.AddComponent<NavMeshAgent>();
             InitNavMeshAgent(agent);
+
+            PatrolAi patrolAi = enemyInstance.AddComponent<PatrolAi>();
+            InitPatrolAI(enemy, patrolAi, animator);
+
+            MonsterState state = enemyInstance.AddComponent<MonsterState>();
+            InitMonsterState(enemy, state);
 
             if (animator != null)
             {
@@ -92,7 +99,8 @@ namespace BPHBEnemyLoader.Overworld
 
         private void InitMonsterState(Enemy enemy, MonsterState monster)
         {
-            //todo if needed
+            MethodInfo method = typeof(MonsterState).GetMethod("GenerateGuid",BindingFlags.Instance | BindingFlags.NonPublic);
+            method.Invoke(monster, null);
         }
 
         private void InitEngageMonsterBattle(Enemy enemy, EngageMonsterBattle battle)
@@ -105,9 +113,47 @@ namespace BPHBEnemyLoader.Overworld
             typeof(EngageMonsterBattle).GetField("loadAnotherSceneAfterBattle", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(battle, false);
         }
 
-        private void InitPatrolAI()
+        private void InitPatrolAI(Enemy enemy, PatrolAi patrol, Animator animator)
         {
-
+            patrol.isRunningCreature = false;
+            patrol.patrolPoints = GetTransformsFromVector3(enemy);
+            patrol.stayDuration = 8;
+            patrol.fieldOfView = 170;
+            patrol.detectionRange = 10;
+            patrol.closeRange = 5;
+            patrol.player = UnityEngine.Object.FindAnyObjectByType<PlayerController>().transform; //todo validate
+            patrol.attackRange = 3;
+            patrol.facePlayerDuration = 1.5f;
+            patrol.rotationSpeed = 90;
+            patrol.chaseDuration = 15;
+            patrol.minDistanceToGiveUpChase = 4;
+            patrol.maxChaseDistance = 15;
+            patrol.lockFacingOnAttack = false;
+            patrol.lockFacingOnPunchLeap = false;
+            patrol.trackPlayerDuringAttack = false;
+            patrol.attackTrackingRotationSpeed = 720;
+            patrol.lungeDuringAttack = true;
+            patrol.attackTrackingRotationSpeed = 8;
+            patrol.attackLungeDuration = 0.35f;
+            patrol.attackLungeStopDistance = 0.6f;
+            patrol.animator = animator;
+            //patrol.attackStateName = enemy.overworld.attackAnimName;
+            patrol.postAttackDelay = 0.15f;
+            patrol.leapOnPunchEvent = true; //todo
+            patrol.punchLeapDistance = 5;
+            patrol.punchLeapDuration = 0.5f;
+            patrol.punchLeapTowardsPlayer = true;
+            patrol.warpAgentAfterPunchLeap = false;
+            patrol.patrolSpeed = 3.5f;
+            patrol.chaseSpeed = 3.5f;
+            patrol.chaseCooldown = 5;
+            patrol.isChasing = false;
+            patrol.ignorePregnancy = false;
+            patrol.LuciPregnant = false;
+            //patrol.footStep = enemy.overworld.footstepSound;
+           // patrol.punchSound = enemy.overworld.punchSound;
+           // patrol.awareSound = enemy.overworld.awareSound;
+            patrol.constantIdleSound = null;
         }
 
         private void InitCollider(CapsuleCollider col)
@@ -115,6 +161,35 @@ namespace BPHBEnemyLoader.Overworld
             col.radius = 0.5f;
             col.height = 2f;
             col.isTrigger = true;
+        }
+
+        private Transform[] GetTransformsFromVector3(Enemy enemy)
+        {
+            Transform[] transforms = new Transform[enemy.overworld.patrolPositions.Count];
+
+            for(int i = 0; i < enemy.overworld.patrolPositions.Count; i++)
+            {
+                Vector3 direction;
+                if (0 == i)
+                {
+                    direction = enemy.overworld.patrolPositions[i] - enemy.overworld.patrolPositions[enemy.overworld.patrolPositions.Count - 1];
+                }
+                else if(enemy.overworld.patrolPositions.Count - 1 == i)
+                {
+                    direction = enemy.overworld.patrolPositions[i] - enemy.overworld.patrolPositions[0];
+                }
+                else
+                {
+                    direction = enemy.overworld.patrolPositions[i] - enemy.overworld.patrolPositions[i - 1];
+                }
+                direction.y = 0;
+                Quaternion rotation = Quaternion.LookRotation(direction);
+
+                transforms[i] = new GameObject("patrolPoint " + i).transform;
+                transforms[i].position = enemy.overworld.patrolPositions[i];
+                transforms[i].rotation = rotation;
+            }
+            return transforms;
         }
     }
 }

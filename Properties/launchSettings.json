@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "BPHBEnemyLoader": {
+      "commandName": "Project"
+    },
+    "Launch breeders": {
+      "commandName": "Executable",
+      "executablePath": "F:\\Breeders_v.0.29\\Breeders.exe"
+    }
+  }
+}
