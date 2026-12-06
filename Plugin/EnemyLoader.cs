@@ -30,17 +30,6 @@ namespace BPHBEnemyLoader.Plugin
             this.enemy = enemy;
             overworldManager.AddEnemy(enemy);
         }
-
-
-        public void StartBattle(ManualLogSource log)
-        {
-           // battleManager = new BattleManager(log, enemy);
-        }
-
-        public void StartBattle(Enemy enemy)
-        {
-            //battleManager = new BattleManager(enemy);
-        }
     }
 }
 

@@ -26,6 +26,7 @@ namespace BPHBEnemyLoader.Battle
         public void Initialize(Enemy enemy)
         {
             this.enemy = enemy;
+            base.luciBattleAnimator = enemy.battle.luciAnimator;
         }
 
         protected override void Start()
@@ -34,6 +35,7 @@ namespace BPHBEnemyLoader.Battle
             base.aphrodesiacSemen = true;
             this.monsterState = EnemyBattleState.IDLE;
         }
+        
 
         public override void ChoseAction()
         {

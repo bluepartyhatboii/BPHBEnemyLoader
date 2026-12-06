@@ -1,5 +1,6 @@
 ﻿
 using BepInEx.Logging;
+using BPHBEnemyLoader.Battle;
 using BPHBEnemyLoader.EnemyData;
 using BPHBEnemyLoader.Utils;
 using HarmonyLib;
@@ -25,7 +26,7 @@ namespace BPHBEnemyLoader.Overworld
         }
 
         public void AddEnemy(Enemy enemy)
-        {
+        { 
             enemies.Add(enemy);
         }
 
@@ -49,6 +50,40 @@ namespace BPHBEnemyLoader.Overworld
                     }
                 }
             }
+        }
+
+        private void AddBattleScripts(Enemy enemy, GameObject prefab)
+        {
+            Unit unit = prefab.AddComponent<Unit>();
+
+            unit.unitName = "Test enemy";
+            unit.currentMalus = 0;
+            unit.currentMana = 0;
+            unit.maxMana = 0;
+            unit.maxLust = 100;
+            unit.currentLust = 0;
+            unit.currentOrg = 0;
+            unit.goldDropMin = 10;
+            unit.goldDropMax = 20;
+            unit.GameOver = true;
+            unit.semenPumpList = null; //? todo
+            unit.fewerPumps = 3;//todo
+            unit.additionalPumps = 10;//todo
+            unit.chamber1 = true;
+            unit.cumLustDamage = 5;
+            unit.lustDamage = 5;
+            unit.knockDownChance = 4;
+            unit.resilience = 8;
+            unit.sensitivity = 4;
+            unit.vitality = 5;
+            unit.sexuality = 4;
+            unit.strength = 5;
+            unit.dmgTxtPref = null;//todo
+            unit.lustDmgTxt = null; //todo
+
+            BPHBBattleController battleController = prefab.AddComponent<BPHBBattleController>();
+
+            battleController.Initialize(enemy);
         }
 
         private void SpawnEnemy(Enemy enemy)
@@ -129,10 +164,11 @@ namespace BPHBEnemyLoader.Overworld
         {
             GameObject woods = Resources.Load<GameObject>("WoodsBG");
             typeof(EngageMonsterBattle).GetField("BattleGround", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(battle, woods);              //todo
-            typeof(EngageMonsterBattle).GetField("MonsterPref", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(battle, enemy.prefab.prefab);
-            typeof(EngageMonsterBattle).GetField("screenFadeTime", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(battle, 2.5f);
-            typeof(EngageMonsterBattle).GetField("battleEnganged", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(battle, false); //todo this will beak if the name if corrected in futur
-            typeof(EngageMonsterBattle).GetField("loadAnotherSceneAfterBattle", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(battle, false);
+            battle.MonsterPref = enemy.prefab.prefab;
+            AddBattleScripts(enemy, battle.MonsterPref);
+            battle.screenFadeTime = 2.5f;
+            battle.battleEnganged = false;
+            battle.loadAnotherSceneAfterBattle = false;
         }
 
         private void InitPatrolAI(Enemy enemy, PatrolAi patrol, Animator animator)

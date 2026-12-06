@@ -49,8 +49,8 @@ namespace BPHBEnemyLoader.Plugin
         }
 
         private void Update()
-        {
-            if ((GetAsyncKeyState(0x70) & 1) != 0)
+        { 
+            if ((GetAsyncKeyState(0x70) & 1) != 0) 
             {
                 Log.LogInfo("F1 key pressed!");
                 PlayerController playerController = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
