@@ -1,9 +1,11 @@
-﻿using System;
+﻿using BPHBEnemyLoader.Utils;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace BPHBEnemyLoader.EnemyData
 {
@@ -16,13 +18,13 @@ namespace BPHBEnemyLoader.EnemyData
         public List<UnityEngine.Vector3> patrolPositions;
 
         public string? attackAnimName;
-        public string? footstepSoundName;
+        public AudioClip[] footsteps;
         public string? punchSoundName;
         public string? awareSoundName;
         public bool leapOnPunch;
 
 
-        internal EnemyOverworld(string sceneName, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation, string idleAnimName, List<UnityEngine.Vector3> patrolPositions, string attackAnimName, string footstepSoundName, string punchSoundName, string awareSoundName, bool leapOnPunch)
+        public EnemyOverworld(AssetBundle bundle, string sceneName, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation, string idleAnimName, List<UnityEngine.Vector3> patrolPositions, string attackAnimName, List<string> footstepsSoundName, string punchSoundName, string awareSoundName, bool leapOnPunch)
         {
             this.sceneName = sceneName;
             this.position = position;
@@ -30,10 +32,23 @@ namespace BPHBEnemyLoader.EnemyData
             this.idleAnimName = idleAnimName;
             this.patrolPositions = patrolPositions;
             this.attackAnimName = attackAnimName;
-            this.footstepSoundName = footstepSoundName;
             this.punchSoundName = punchSoundName;
             this.awareSoundName = awareSoundName;
             this.leapOnPunch = leapOnPunch;
+
+            footsteps = new AudioClip[footstepsSoundName.Count];
+            int i = 0;
+            foreach(string audio in footstepsSoundName)
+            {
+                footsteps[i] = bundle.LoadAsset<AudioClip>(audio);
+                
+                if (null == footsteps[i])
+                {
+                    throw new Exception("Could not find footstep sound: " + audio);
+                }
+                i++;
+            }
+
         }
     }
 }

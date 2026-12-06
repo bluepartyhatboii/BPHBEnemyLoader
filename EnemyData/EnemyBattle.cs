@@ -12,7 +12,7 @@ namespace BPHBEnemyLoader.EnemyData
 
         public string gotHitAnimName;
 
-        internal EnemyBattle(EnemyAttackSequences attackSequences, string gotHitAnimName)
+        public EnemyBattle(EnemyAttackSequences attackSequences, string gotHitAnimName)
         {
             this.attackSequences = attackSequences;
             this.gotHitAnimName = gotHitAnimName;

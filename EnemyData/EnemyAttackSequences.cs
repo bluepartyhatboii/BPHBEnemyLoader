@@ -11,7 +11,7 @@ namespace BPHBEnemyLoader.EnemyData
     {
         public Dictionary<EnemyBattleState, List<EnemyBattleAttack>> sequences;
 
-        internal EnemyAttackSequences(Dictionary<EnemyBattleState, List<EnemyBattleAttack>> sequences)
+        public EnemyAttackSequences(Dictionary<EnemyBattleState, List<EnemyBattleAttack>> sequences)
         {
             this.sequences = sequences;
         }

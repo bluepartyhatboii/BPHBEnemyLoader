@@ -61,6 +61,11 @@ namespace BPHBEnemyLoader.Plugin
                 Log.LogInfo("F2 key pressed!");
                 //loader?.StartBattleDebug(Log);
             }
+            if ((GetAsyncKeyState(0x72) & 1) != 0)
+            {
+                Log.LogInfo("F3 key pressed!");
+                //loader?.StartBattleDebug(Log);
+            }
         }
 
         private void OnDestroy()

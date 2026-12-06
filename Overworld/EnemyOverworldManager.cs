@@ -65,6 +65,11 @@ namespace BPHBEnemyLoader.Overworld
             NavMeshAgent agent = enemyInstance.AddComponent<NavMeshAgent>();
             InitNavMeshAgent(agent);
 
+            if(agent == null)
+            {
+                throw new Exception("NAVMESHAGENT NULL");
+            }
+
             PatrolAi patrolAi = enemyInstance.AddComponent<PatrolAi>();
             InitPatrolAI(enemy, patrolAi, animator);
 
@@ -74,6 +79,23 @@ namespace BPHBEnemyLoader.Overworld
             if (animator != null)
             {
                 BPHBLogger.Log("animator");
+
+                if (patrolAi.patrolPoints.Length < 2)
+                {
+                    throw new Exception("PATROL ERRORRRR");
+                }
+                if (agent == null)
+                {
+                    throw new Exception("NAVMESHAGENT NULL");
+                }
+
+
+                foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+                {
+                    BPHBLogger.Log($"Animation: {clip.name}");
+                }
+
+
                 if (animator.runtimeAnimatorController != null)
                 {
 
@@ -135,7 +157,7 @@ namespace BPHBEnemyLoader.Overworld
             patrol.lungeDuringAttack = true;
             patrol.attackTrackingRotationSpeed = 8;
             patrol.attackLungeDuration = 0.35f;
-            patrol.attackLungeStopDistance = 0.6f;
+            patrol.attackLungeStopDistance = 0.2f;
             patrol.animator = animator;
             patrol.attackStateName = enemy.overworld.attackAnimName;
             patrol.postAttackDelay = 0.15f;
@@ -150,15 +172,31 @@ namespace BPHBEnemyLoader.Overworld
             patrol.isChasing = false;
             patrol.ignorePregnancy = false;
             patrol.LuciPregnant = false;
-           // patrol.footStep = enemy.overworld.footstepSound;
-           // patrol.punchSound = enemy.overworld.punchSound;
-           // patrol.awareSound = enemy.overworld.awareSound;
+
+            patrol.footSteps = new AudioSource[0];
+
+            //  patrol.footSteps[0].clip = enemy.overworld.footsteps[0];
+            //  patrol.footSteps[1].clip = enemy.overworld.footsteps[1];
+            //  patrol.footSteps[2].clip = enemy.overworld.footsteps[2];
+            // patrol.footSteps[3].clip = enemy.overworld.footsteps[3];
+
+
+
+            // patrol.punchSound = enemy.overworld.punchSound;
+            // patrol.awareSound = enemy.overworld.awareSound;
             patrol.constantIdleSound = null;
+            try
+            {
+               // patrol.InitializeStart();
+            }catch(Exception e)
+            {
+                BPHBLogger.Log(e.Message);
+            }
         }
 
         private void InitCollider(CapsuleCollider col)
         {
-            col.radius = 0.5f;
+            col.radius = 2f;
             col.height = 2f;
             col.isTrigger = true;
         }

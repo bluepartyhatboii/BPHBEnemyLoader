@@ -14,7 +14,7 @@ namespace BPHBEnemyLoader.EnemyData
         public EnemyOverworld overworld;
         public EnemyBattle battle;
 
-        internal Enemy(int level, int health, EnemyPrefab prefab, EnemyOverworld overworld, EnemyBattle enemyBattle)
+        public Enemy(int level, int health, EnemyPrefab prefab, EnemyOverworld overworld, EnemyBattle enemyBattle)
         {
             this.level = level;
             this.health = health;

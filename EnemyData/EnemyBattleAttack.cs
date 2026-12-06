@@ -10,7 +10,7 @@ namespace BPHBEnemyLoader.EnemyData
     public class EnemyBattleAttack
     {
         public EnemyBattleState source;
-        public EnemyBattleState target; 
+        public EnemyBattleState target;
         public float probability;
         public bool isAllowedWhenPlayerVulnerable;
         public bool isPriorityAttackWhenPlayerVulnerable;
@@ -24,23 +24,5 @@ namespace BPHBEnemyLoader.EnemyData
         public int cumDuration;
         public bool grab;
 
-        internal EnemyBattleAttack(EnemyBattleState source, EnemyBattleState target, float probability, bool isAllowedWhenPlayerVulnerable, bool isPriorityAttackWhenPlayerVulnerable, string name, 
-                                    string animName, string battleLogActionText, int animSpeed, int duration, int lustDamagePerThrust, string cumAnimName, int cumDuration, bool grab)
-        {
-            this.source = source;
-            this.target = target;
-            this.probability = probability;
-            this.isAllowedWhenPlayerVulnerable = isAllowedWhenPlayerVulnerable;
-            this.isPriorityAttackWhenPlayerVulnerable = isPriorityAttackWhenPlayerVulnerable;
-            this.name = name;
-            this.animName = animName;
-            this.battleLogActionText = battleLogActionText;
-            this.animSpeed = animSpeed;
-            this.duration = duration;
-            this.lustDamagePerThrust = lustDamagePerThrust;
-            this.cumAnimName = cumAnimName;
-            this.cumDuration = cumDuration;
-            this.grab = grab;
-        }
     }
 }
